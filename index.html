@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>فسيفساء رأس السنة 🧩</title>
-<meta name="claude:search" content="لعبة هدية عربية لرأس السنة بطابع الفسيفساء. لعبة ذاكرة تطابق فيها قطع فسيفساء متشابهة لتفتح هدية تنفجر ثم تفتح ثلاث خانات لكتابة أمنيات، اثنتان تُحفظان في الموقع وواحدة تُرسل لصاحب الهدية على واتساب. تنتهي بتمنّي سنة سعيدة. ألوان دافئة وأشكال هندسية.">
+<meta name="claude:search" content="لعبة هدية عربية لرأس السنة بطابع الفسيفساء. لعبة ذاكرة تطابق فيها قطع فسيفساء متشابهة ثم يحلّ لغزاً لتفتح هدية تنفجر ثم تفتح ثلاث خانات لكتابة أمنيات، اثنتان تُحفظان في الموقع وواحدة تُرسل لصاحب الهدية على واتساب. تنتهي بتمنّي سنة سعيدة. ألوان دافئة وأشكال هندسية.">
 <style>
 :root{--bg:#fff4dc;--ink:#2a2147;--card:#ffffff;--soft:#6b5f8a;--acc:#e2543b;--gold:#e8a317;--field:#fff9ee;--line:#2a214722;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171329;--ink:#fff3dd;--card:#241d42;--soft:#b9aedb;--field:#1b1633;--line:#fff3dd22}}
@@ -33,6 +33,10 @@ label small{color:var(--soft);font-weight:400}
 .n{display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;border-radius:6px;color:#fff;margin-left:6px}
 textarea{width:100%;min-height:64px;resize:none;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--field);color:var(--ink);font:inherit;font-size:1rem}
 .chk{display:flex;gap:8px;align-items:center;color:var(--soft);font-weight:400;margin-top:8px}
+.o{display:block;width:100%;margin-top:10px;padding:12px;border:3px solid var(--ink);border-radius:14px;background:var(--field);color:var(--ink);font:inherit;font-size:1rem;cursor:pointer;text-align:right}
+.o.ok{background:#2a9d8f;color:#fff}.o.no{background:#e2543b;color:#fff}
+#res{text-align:center;font-weight:700;line-height:1.9;margin:14px 0 0}
+#go{width:100%;margin-top:12px;padding:13px;border:3px solid var(--ink);border-radius:14px;background:var(--gold);color:#2a2147;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer}
 #done{width:100%;margin-top:16px;padding:13px;border:3px solid var(--ink);border-radius:14px;background:var(--gold);color:#2a2147;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
 #bye{display:none;text-align:center;animation:pop 1s ease}
 #bye .big{font-size:4rem}
@@ -51,6 +55,13 @@ textarea{width:100%;min-height:64px;resize:none;padding:10px 12px;border-radius:
 <div id="board"></div>
 <div id="bar"><b id="fill"></b></div>
 <div id="toast">المحاولات: 0</div>
+</section>
+<section class="card" id="riddle">
+<h2>🧠 لغز أخير قبل الهدية</h2>
+<p class="hint">ما هي القاعدة الذهبية لنموذج DECIDE؟</p>
+<div id="opts"></div>
+<p id="res"></p>
+<button id="go" style="display:none">افتح الهدية 🎁</button>
 </section>
 <section class="card" id="card">
 <h2>🎉 هديتك يا سيد فسيفساء</h2>
@@ -77,7 +88,10 @@ const pal=['#e2543b','#e8a317','#2a9d8f','#264e86','#8e4ec6','#f08fa1'];
 const cv=$('c'),x=cv.getContext('2d');let W,H,sp=[];
 function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
 function burst(px,py,c,n=10,f=1){for(let i=0;i<n;i++){const a=Math.random()*6.3,v=(Math.random()*3+1.5)*f;sp.push({x:px,y:py,dx:Math.cos(a)*v,dy:Math.sin(a)*v-1,l:1,c,s:Math.random()*5+3})}}
-(function loop(){x.clearRect(0,0,W,H);sp=sp.filter(p=>p.l>0);
+const snow=Array.from({length:45},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.5+1,v:Math.random()+.4,w:Math.random()*6}));
+(function loop(){x.clearRect(0,0,W,H);
+snow.forEach(f=>{f.y+=f.v;f.w+=.02;f.x+=Math.sin(f.w)*.4;if(f.y>H){f.y=-5;f.x=Math.random()*W}x.globalAlpha=.55;x.fillStyle='#8fb6e8';x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()});
+sp=sp.filter(p=>p.l>0);
 sp.forEach(p=>{p.x+=p.dx;p.y+=p.dy;p.dy+=.12;p.l-=.02;x.globalAlpha=Math.max(p.l,0);x.fillStyle=p.c;x.fillRect(p.x,p.y,p.s,p.s)});
 requestAnimationFrame(loop)})();
 const sy=[['◆','#e2543b'],['●','#264e86'],['▲','#2a9d8f'],['★','#e8a317'],['✿','#8e4ec6'],['❖','#f08fa1']];
@@ -98,11 +112,22 @@ $('toast').textContent=cheer[pairs-1]+'  ·  المحاولات: '+tries;
 if(pairs===6)finish()}
 else{lock=true;const a=first;first=null;
 setTimeout(()=>{[a,k].forEach(e=>{e.classList.remove('f');e.textContent='';e.style.color='transparent'});lock=false},750)}}
+const RIGHT='نحن لا نختار الخيار الأفضل، بل نختار مجموعة العواقب التي نستطيع تحملها.';
 function finish(){
-$('toast').textContent='💥 بوووم! فتحتها في '+tries+' محاولة';
-[...bd.children].forEach((t,i)=>setTimeout(()=>t.classList.add('gone'),600+i*60));
-let n=0;const iv=setInterval(()=>{burst(Math.random()*W,Math.random()*H*.6+40,pal[n%6],24,2);if(++n>8)clearInterval(iv)},260);
-setTimeout(()=>{$('game').style.display='none';$('card').style.display='block'},1900)}
+$('toast').textContent='✨ أحسنت! بقي لغز واحد';
+[...bd.children].forEach((t,i)=>setTimeout(()=>t.classList.add('gone'),500+i*50));
+setTimeout(()=>{$('game').style.display='none';$('riddle').style.display='block'},1500)}
+const opts=[[RIGHT,1],['نختار الخيار الأفضل دائماً مهما كانت النتيجة.',0],['نختار الخيار الأسرع حتى لا نضيع الوقت.',0],['نتبع رأي الأغلبية لأنه الأكثر أماناً.',0]].sort(()=>Math.random()-.5);
+opts.forEach(o=>{const b=document.createElement('button');b.className='o';b.textContent=o[0];b.onclick=()=>answer(b,o[1]);$('opts').appendChild(b)});
+function answer(b,ok){
+[...$('opts').children].forEach(e=>{e.disabled=true;if(e.textContent===RIGHT)e.classList.add('ok')});
+if(ok){$('res').textContent='🎉 إجابة صحيحة! والآن المفاجأة…';setTimeout(explode,1300)}
+else{b.classList.add('no');$('res').innerHTML='الإجابة الصحيحة:<br>'+RIGHT+'<br>أيها الغبي 👾';$('go').style.display='block'}}
+$('go').onclick=explode;
+function explode(){
+$('riddle').style.display='none';
+let n=0;const iv=setInterval(()=>{burst(Math.random()*W,Math.random()*H*.6+40,pal[n%6],26,2);if(++n>9)clearInterval(iv)},260);
+$('card').style.display='block'}
 let saved={};try{saved=JSON.parse(localStorage.getItem('wishes')||'{}')}catch(e){}
 $('w1').value=saved.w1||'';$('w2').value=saved.w2||'';
 $('done').onclick=()=>{
